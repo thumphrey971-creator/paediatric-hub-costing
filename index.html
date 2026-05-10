@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paediatric Hub Service Costing Tool — North &amp; East IoW PCN</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #00999E;
+  --teal-dark: #007f84;
+  --teal-light: #E5F4F4;
+  --black: #000000;
+  --white: #FFFFFF;
+  --border: #e8e8e8;
+  --gap-bg: #FFF4E6;
+  --gap-border: #F4A261;
+  --font: 'Open Sans', sans-serif;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--black);
+  background: #fafafa;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ===== HEADER ===== */
+header {
+  background: var(--teal);
+  color: var(--white);
+  padding: 24px 0;
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+header img { height: 56px; width: auto; }
+header .titles { flex: 1; }
+header h1 { font-weight: 800; font-size: 22px; line-height: 1.2; }
+header .sub { font-weight: 400; font-size: 13px; opacity: 0.95; margin-top: 2px; }
+header .actions { display: flex; gap: 8px; }
+header button {
+  background: var(--white);
+  color: var(--teal);
+  border: none;
+  padding: 10px 16px;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+header button:hover { background: #f0f0f0; }
+header button.primary { background: var(--teal-dark); color: var(--white); }
+header button.primary:hover { background: #006268; }
+
+/* ===== TABS ===== */
+nav.tabs {
+  background: var(--white);
+  border-bottom: 1.5px solid var(--border);
+  position: sticky; top: 0; z-index: 10;
+}
+.tabs-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  gap: 0;
+}
+.tab {
+  background: none;
+  border: none;
+  padding: 16px 24px;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--black);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+.tab.active { color: var(--teal); border-bottom-color: var(--teal); }
+.tab:hover:not(.active) { background: #f5f5f5; }
+
+/* ===== MAIN CONTENT ===== */
+main { padding: 32px 0 64px; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+.overline {
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--teal);
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  margin-bottom: 8px;
+}
+h2 {
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--black);
+  margin-bottom: 8px;
+}
+h3 {
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+.lede {
+  font-size: 15px;
+  color: var(--black);
+  max-width: 720px;
+  margin-bottom: 32px;
+}
+
+/* ===== TOGGLE SWITCH ===== */
+.toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 32px;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px;
+  width: fit-content;
+}
+.toggle-btn {
+  background: none;
+  border: none;
+  padding: 12px 24px;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--black);
+  cursor: pointer;
+  border-radius: 6px;
+}
+.toggle-btn.active {
+  background: var(--teal);
+  color: var(--white);
+}
+.toggle-label {
+  font-size: 13px;
+  margin-left: 16px;
+  color: #666;
+}
+
+/* ===== HEADLINE STATS ===== */
+.headline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.stat-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  border: 1.5px solid var(--border);
+  border-top: 4px solid var(--teal);
+}
+.stat-card.gap {
+  border-top-color: var(--gap-border);
+  background: var(--gap-bg);
+}
+.stat-card .label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.stat-card .value {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--teal);
+  line-height: 1.1;
+}
+.stat-card.gap .value { color: var(--black); }
+.stat-card .sub {
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* ===== SIDE-BY-SIDE COMPARISON ===== */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.compare-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  border: 1.5px solid var(--border);
+}
+.compare-card.actual { border-top: 3px solid var(--teal); }
+.compare-card.mou { border-top: 3px solid #999; }
+.compare-card h4 {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--teal);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.compare-card.mou h4 { color: #555; }
+.compare-card .desc { font-size: 13px; margin-bottom: 16px; min-height: 36px; color: #555; }
+.compare-card .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.compare-card .row:last-of-type { border-bottom: none; }
+.compare-card .row .v { font-weight: 600; }
+.compare-card .total {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 2px solid var(--teal);
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 18px;
+}
+.compare-card.mou .total { border-top-color: #999; }
+
+.gap-callout {
+  background: var(--gap-bg);
+  border: 2px solid var(--gap-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.gap-callout .label { font-weight: 700; font-size: 16px; }
+.gap-callout .v { font-weight: 800; font-size: 32px; }
+
+/* ===== INPUTS PANEL ===== */
+.inputs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.input-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  border: 1.5px solid var(--border);
+  border-top: 3px solid var(--teal);
+}
+.input-card h3 { color: var(--black); font-size: 16px; margin-bottom: 4px; }
+.input-card .input-help { font-size: 12px; margin-bottom: 16px; color: #555; }
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 120px 60px;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.input-row:last-child { border-bottom: none; }
+.input-row label { font-size: 14px; }
+.input-row label .hint { display: block; font-size: 11px; margin-top: 2px; color: #777; }
+.input-row input {
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--teal);
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 10px;
+  width: 100%;
+  text-align: right;
+}
+.input-row input:focus {
+  outline: none;
+  border-color: var(--teal);
+}
+.input-row .unit { font-size: 13px; color: #555; }
+
+.preset-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.preset {
+  background: var(--white);
+  border: 1.5px solid var(--teal);
+  color: var(--teal);
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+.preset:hover, .preset.active { background: var(--teal); color: var(--white); }
+
+/* ===== TABLES ===== */
+.cost-table {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  margin-bottom: 24px;
+}
+.cost-table .head {
+  background: var(--teal);
+  color: var(--white);
+  padding: 12px 24px;
+  font-weight: 700;
+  font-size: 14px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 10px 24px;
+  text-align: left;
+  font-size: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+th {
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: #fafafa;
+}
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.subtotal { background: #fafafa; font-weight: 600; }
+tr.total {
+  background: var(--gap-bg);
+  font-weight: 700;
+  font-size: 15px;
+}
+tr.total td { border-bottom: none; }
+
+/* ===== SUMMARY / FUNDING CASE ===== */
+.summary-section {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 24px;
+  border: 1.5px solid var(--border);
+}
+.case-statement {
+  background: var(--teal);
+  color: var(--white);
+  padding: 32px;
+  border-radius: var(--radius);
+  margin-bottom: 24px;
+}
+.case-statement h3 { color: var(--white); font-size: 22px; margin-bottom: 12px; }
+.case-statement p { font-size: 15px; line-height: 1.6; }
+.case-statement strong { font-weight: 700; }
+
+.bullet-list { padding-left: 0; list-style: none; }
+.bullet-list li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.bullet-list li:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 3px;
+  background: var(--teal);
+}
+
+.notes-box {
+  background: #fafafa;
+  border-left: 3px solid var(--teal);
+  padding: 16px 20px;
+  font-size: 13px;
+  margin-top: 16px;
+}
+.notes-box strong { font-weight: 700; }
+
+footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 24px 0;
+  margin-top: 64px;
+  font-size: 13px;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+footer .url { color: var(--teal); }
+
+/* ===== PRINT ===== */
+@media print {
+  body { background: var(--white); font-size: 11pt; }
+  nav.tabs, header .actions, .toggle-wrap { display: none !important; }
+  .panel { display: block !important; page-break-after: always; }
+  .panel:last-child { page-break-after: auto; }
+  header { background: var(--teal) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .stat-card, .compare-card, .input-card, .cost-table, .summary-section, .case-statement, .gap-callout {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    break-inside: avoid;
+  }
+  .case-statement { background: var(--teal) !important; color: var(--white) !important; }
+  main { padding: 16px 0; }
+}
+
+@media (max-width: 900px) {
+  .headline-grid { grid-template-columns: repeat(2, 1fr); }
+  .compare-grid { grid-template-columns: 1fr; }
+  .inputs-grid { grid-template-columns: 1fr; }
+  header h1 { font-size: 18px; }
+  .header-inner { flex-wrap: wrap; }
+  .input-row { grid-template-columns: 1fr 100px 40px; }
+  .footer-inner { flex-direction: column; gap: 12px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAEOKADAAQAAAABAAAEOAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgEOAQ4AwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMAAQEBAQEBAgEBAgMCAgIDBAMDAwMEBgQEBAQEBgcGBgYGBgYHBwcHBwcHBwgICAgICAkJCQkJCwsLCwsLCwsLC//bAEMBAgICAwMDBQMDBQsIBggLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLC//dAAQARP/aAAwDAQACEQMRAD8A/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/Q/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/R/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/S/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/T/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/U/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/V/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/W/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/X/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/Q/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/R/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/S/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/T/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/U/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/V/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/W/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/X/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/Q/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKi81PM8oH5qAJaKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//9H+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigCOQkYxX4t/8FJ/jx47+B19aeIfD1/LBALmEOiNgbd65/Q1+0cvQV/PF/wWsLf8IYR281f/AEIV2ZdRjVxVKnNaNpHx/H2Nq4TIcViaErThFtPzR+u37K/7Qmi/tAfDW08VaRKjvDHHFIEOcuBhs++Qa+qlbcua/ij/AOCdX7aniH9nLx7a6DqlxJJ4elbMlqpwC7N1/U1/ZF4F8b6R428P2niDSJFkiu4ll+U527xnBrfNculg67pvbozj8P8AjKjxBl0a17VY6TXZ9/Q7yigEEZFFeYfeBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB//0v7+KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAIpegr+eL/gtX/yJh/66r/6Etf0Oy9BX88X/AAWr/wCRMP8A11X/ANCWvRyj/fqP+JHwniZ/yTOO/wADP5jYpHhkWWM4ZSCPwr+kb/gk7+3hZM0fwS+Jc+66vplS1mY7I0jXjkkEd/UV/NrXR+FfFOr+D9ah17RZWiuITlWUkfyr9LzbLY4yg4Ne8tn5n8b8EcXV+H8xhi6b9x6SXdf59j/Rnsry2u4VmtXEkbDKspyCPar1flb/AME2v2tNJ/aA+G0Wg3d0BfaLCkTCRgCzE9s8nrX6mxv8uGPI61+UVqM6U3TqKzR/eWU5pQzHCU8ZhpXhJXX9eRLRRkdaKyPRCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP//T/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKRmCjJoAWioDNuUtD81cz4i8WaP4X0yTVPEcwtYYx8zGgTaSuzrScc1VN5AH2Z5r4a8Yf8FDP2WPBkFxHdeKYDdRg7Y27kfjX50fEr/gtPpOgax9k8EWVnqUJfbv3dvWuqlgq9SzhBtd7aHzeY8YZPgtMRioJ9rpv7j+gCQggEV/PH/wAFq/8AkTD/ANdV/wDQlr9iP2XPjjc/tAfBTSfipdwJbPqBIMaHKjAB/rX47/8ABav/AJEw/wDXVf8A0Ja6cqi44+jF78yPC8RMRCvwpi61J3jKndejP5iaKKK/XT+DT6L/AGavj34j+AnxHsPFmkXDRxQSh5E3EI2PUdDX9inwS/bj+EXxG8CWXiPWNRMd9cJulRVAUH25r+F8gHrXXad488ZaRCttpmpTwIvAVHIAr5zOeH442SqQlyy6+Z+rcAeKOI4dhPD1IOpSeyvazP79tL/aA+FmqYWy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qvzP7bP+CZH/ACZh4W/3m/ktfn9/wWr/AORMP/XVf/Qlr9Af+CZH/JmHhb/eb+S1+f3/AAWr/wCRMP8A11X/ANCWvyrB/wDI1h/jP7Y4o/5ISp/15X5I/mJooor9XP4hCiiigAooooAKKKKACiiigAooooAKKKKAJ4Lma2kEsDFWHoa/QH9mf/goZ8a/gLqdpZx6o50dGVZoVBJaMds5r896K5cVgqOJjy1o3PZybP8AH5XWVfA1XCXk9H6rqf3Dfso/8FAvhN+0dbm1tZRpl2ihibuVV3EjoAcV+gNjqFveLmCQSr1DKcqfxr/Oi8J+MvEHgvWINa0K4eGa3cOuGIGR6gV/QB+w/wD8Fa5tMvrbwf8AHS4LWrBYojEnIkY7Rk+nSvgc14aq0P3lD3o/ij+o+BvGfC5hy4TNrU6v832X/kf03ZB6UVwvhbx54c8XadFq+g3cVxBMoYBHDN8wzyATXcqwYZFfL+R+7RnGSUou6FooooKCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//W/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigApGYKNxpGYIpZugryz4mfEvw78OfDk/iTxJP8AZ7eFGkVj320EVKkYRc5uyR1viHxRpHhnSLjXtamWG1tY2kYkgHCDJ71/Mr/wUF/4Kj3Xi6/uvhz8HrkNpcZKtMCEk3DgjK5PXPevAv2/P+Cj3iX40atP4G8A3Jt9IiYlZ4DtZwTyD7YH61+Pk881zK087FnYkknqSa+3yXhtNKti16L/ADP5j8SfF9zc8tyWVltKa6+UfLzNLWte1fxDfyajrFxLcSyEnMjlzz7mseiivuFFJWR/Ns6kpycpu7YUUUUyAooooAKKKKACrdh/x+R/7wqpVuw/4/I/94VM/hZth/4sPVfmf22f8EyP+TMPC3+838lr8/v+C1f/ACJh/wCuq/8AoS1+gP8AwTI/5Mw8Lf7zfyWvz+/4LV/8iYf+uq/+hLX5Vg/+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FFFFAH//0f7+KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAAnHNeN/Gn4ueFvhD4FvfF/iebyoI45FQ9fnxx+tes3c/kQtJ2QZb6DrX8y//BYD9r29vNRl+B3h5wLUqJTIrANkEccfSuzAYSWJrxow6/kfMcX8R0ckyyrjqr1S91d30R+RP7Xn7Q/iT9oL4p3mvavJmG2lligCcAx5AGR9AK+UKczvIxkkOWY5JptfruGw8KFKNKC0R/AWa5lWx+LqYzESvObu2FFFFbnnhRRRQFgooooHZhRRRQFmFFFFAWYUUUUBZhVuw/4/I/8AeFVKt2H/AB+R/wC8Kmfws1w/8WHqvzP7bP8AgmR/yZh4W/3m/ktfn9/wWr/5Ew/9dV/9CWv0B/4Jkf8AJmHhb/eb+S1+f3/Bav8A5Ew/9dV/9CWvyrB/8jWH+M/tjij/AJISp/15X5I/mJooor9XP4hCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigArpfCHiXUPCPiK08QabI0clrKkgKkjO055rmqKmUVJOL2NaNWVKcakHZrVH9t/8AwT4/a/X9oz4XWy67JGNXh2xBEAHyIuM9vSv0likDrn0r+GX9gL9p3VP2efjDZao0xNpKyw+U7fJmQ7eh471/bh4N1/8A4SXw1p2vxAbL23jmOP8AbAP9a/KM6y54TEOK+F6o/ujwy4vWe5VGVR/voaS/z+Z11FFFeQfo4UUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAf/0v7+KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKRjtBNLVW7mEKb2+6Op9qAPl79rH446T8C/hVe+KNUkVBdxTW8Zb++yEDH4mv4Vvil471n4h+Mr3xBrU7XEjzSbWbrtLEiv24/4LJftKS654nm+CFgx8mwmWYMDkdR/hX4CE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XT8j9CNE0u00jToNLs12xWqCNB7DpWzTUGFwetOr81P7VStogooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//1v7+KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAIZoxIvJxivxG/4KxfsiQ/EjwLP8U/DEbT6xFhDGq8bFwSc/Sv2/rlvE3hnTfE2lXGk6pGskM8bJhhkAsMZrfDYidCrGrDdHj5/k1DNcDVwNde7NNenmf5zmo2M+mX82nXQ2yQOyMPQqcGqdfqj/AMFLv2N7/wDZ8+J0mq6CGutMvfMuZJVXCoXw2Onufyr8rq/XcBjIYmjGrDqfwBxJkWIyfMKuBxKs4vTzXRoKKKK7DwgooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/W3/AII2f8ncad/1yf8Aka/slb7rV/G1/wAEbP8Ak7jTv+uT/wAjX9krfdavzPin/ffkj+0vA/8A5Jz/ALff5I/z+/2t/wDk43xd/wBf7f8AoIr5xr6O/a3/AOTjfF3/AF/t/wCgivnGv0PBfwKfoj+R+I/+Rnif8cvzYUUUV0nihRRRQAUUUUAFFFFABRRRQAUUUUAFBOKK9v8AgB8HfFHxr+INp4W8M2r3LCRGlCDO2Mnk1lWqxpQdSb0R14DBVcXiIYahG85OyR+mv/BKT9kHV/if49t/iTr9mX0OLIEpXcu9ckCv63NH06PTbCCwiG1LZFjUD0UYFfOv7LnwB0n4AfDO08GaXtJZUmdlGMMVGRX1Co2jFfkmZ46WLxEqstunof3twJwrSyHKqeEivfesn3bFooorzz7MKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/X/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKayhxg06igD5L/as/Zk0P9o34aX3hC82R3kw+Sdv4QFIx39RX8Rvx/8Agt4n+CXj++8Ma/avDHHKywuwwHUdxX+hDNGzqdhwa/Ir/gpV+xrYfHXwTN4y0m2V9T06LbHxlyeegFe9kWbfU6vLP4Jb+XmfkfirwDHPMH9awy/2imtP7y7f5eZ/HDRXT+L/AAlq/gvXbjQNaiaOa3cowZdvIrmK/UITjOKlF3TP4rrUZ0pyp1FaS0aCiiiqMwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD9bf+CNn/J3Gnf9cn/ka/slb7rV/G1/wRs/5O407/rk/wDI1/ZK33Wr8z4p/wB9+SP7S8D/APknP+33+SP8/v8Aa3/5ON8Xf9f7f+givnGvo79rf/k43xd/1/t/6CK+ca/Q8F/Ap+iP5H4j/wCRnif8cvzYUUUV0nihRRRQAUUUUAFFFFABRRRQAUUVLBBNcyrBbqXdjgKOSTQNK7sjS0LRb/xDq0Gj6bGZZrhxGir1JPSv60/+CWv7Fsnwg8HW3xR8VWvk6peI8LxOMOBjgn8/Wvh7/glj+wZb+IdRi+K/xKsxLCqJcWayLtZJFOe9f1CW4YqMcKAAB9K/POJM4VaX1ai/dW/mz+rvBzw8eEprOcfD95L4E+i7+r6EkERjQAnNT0UV8kf0KFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB/9D+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKq3FvFKMyKGx2PSrVFAH4Bf8FMv+CbVv4x0m6+MXwmt1juLVHutRViC0hzj5FHPcetfy66ppOoaLevp+pwvBNGcMkilSPwPNf6PV3bRXETQXEayxOMOrjcpHuDwa/n7/AOCl/wDwTPi8YC7+NHwctS1/Iz3F/EAFjSNRn5VH+FfXcP557FrD137vR9j+evFfwv8ArkZZtlcP3i1nFdfNeZ/LxRWhqel3+kXb2OoxNFKhwVcEH9az6/QU01dH8p1KcoScZKzQUUUUyAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP1t/4I2f8ncad/1yf+Rr+yVvutX8bX/BGz/k7jTv+uT/AMjX9krfdavzPin/AH35I/tLwP8A+Sc/7ff5I/z+/wBrf/k43xd/1/t/6CK+ca+jv2t/+TjfF3/X+3/oIr5xr9DwX8Cn6I/kfiP/AJGeJ/xy/NhRRRXSeKFFFFABRRRQAUUUUAFFFORGkYKgyT6UDSvoCqznagJPoK/W7/gnT+wZ4k+O3i6Lxhr9rs0rTJUlkEuULoR/Dnr17VgfsD/sAeKf2iPFEGveILWSPQraRftD42ttJ7Zxmv7APhn8MvDHws8J2fg/wvAkdvZxiMOECswH94jr+NfFcQZ6knhsO9er/Q/oXwp8L5YqpDNs0hamtYxfV935FnwJ4C0DwH4etvDHh6LyrG0GIl749676kAwMClr4Q/qyMVFKMVogooooKCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9H+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAAjPBqjdWNtd28lrdossMo2ujDKkHsRV6igGj8A/+Cjf/BMa18crd/Fn4O2ub99zz2kS7I0jQ7sjGR0J7dq/mI8V+FNY8G6zNoeuR+VPCxVl+hxX+jNfWUN7bPbTDcjghlPQg9jX5Qftl/8ABODwN8edNudX8Oxppd/hmC26DLEDPv1NfUZNxDPDtUq+sPyPwnxH8JKWZqWPypKNfdx6S/yZ/GnRXvXxz/Z1+JPwC8TzeHvHGnS2e0sYzIMFkzw3414LX6HRrQqxU6buj+TcdgMRg60sPiYOM1umrBRRRWpxhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB+tv/BGz/k7jTv+uT/yNf2St91q/ja/4I2f8ncad/1yf+Rr+yVvutX5nxT/AL78kf2l4H/8k5/2+/yR/n9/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nR/i18O7IzbiZrwRqQI1GRz+lexlnFFSpXVPEJcr6rufn3HPgthsFl8sXlDlKUdWnZ3XlZH82tFOdGRtrcGm19yfzW007M/W3/gjZ/ydxp3/AFyf+Rr+yZ49wK+tfxs/8EbP+TuNO/65P/I1/ZXX5nxT/vvyR/aPgf8A8k5/2+/yR8S2P7DvwZtvHNz42uolurm6lMrpLCrLkgDv9K+kNP8Ahd4A0goNO0GwTb0ZYEB/QV6RsXOcU6vnOaWzZ+r0cBh6Tbp00r+RTjsreK3W3t0ESL0VOBU6RBF29frUtFI6wwB0ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9X+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACuS8YeH7XxP4eu/DeooJLe+QxyA9Mda62kZQw2noaBSipJxezP4tf8AgpD+x7qXwO+JF74m0G0ZNEuJCsJRQI+GPT8xX5ZkEHBr/QJ/aR+Bngj45/De+8LeLbFLtooZDal/4JSOCPxAr+IL9pf4BeIvgF8R73wnq6FkR2ZXC4XBPAr9E4bzf20Pq9WXvLbzR/Hni9wA8rxTzPBx/cVHrb7Mn+jPuD/gjZ/ydxp3/XJ/5Gv7K6/jU/4I2f8AJ3Gnf9cn/ka/srr5/in/AH35I/YvA/8A5Jz/ALff5IKKKK+bP2IKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP//W/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAhmhSZcMM46V+Vv8AwUT/AGFtO/aK8DXPiPwnFHFr8G6aSWRhgxxrnAHHPHrX6sVn31jHeW8sD/dlQo3+6wwa1oVpUqiqQeqPOzbK8PmOEqYPFRvCSsz+QL/gkpoGo+Ff21oNA1SJo5bfzozuGM7CRke1f2G1+d/h/wDYr0XwT+0vb/GzwjGI1SJlYHA+ZjzwK/Q2PfsHmfexzXdmuPWLqqqlZ219T5bgDhmrkWAqYCo7pTbT7p2sPooorzD7oKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1/7+KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigBu0bt1OoooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9D+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9H+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9L+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9P+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9T+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9X+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9b+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9f+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9D+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9H+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9L+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9P+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9T+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9X+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9b+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9f+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9D+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9H+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9L+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9k=" alt="THC Primary Care">
+    <div class="titles">
+      <h1>Paediatric Hub Service Costing Tool</h1>
+      <div class="sub">North &amp; East Isle of Wight PCN — Year 1 working model (8 clinics + 8 MDTs) — HIOW Paediatric Hub MOU 2025–28</div>
+    </div>
+    <div class="actions">
+      <button onclick="resetAll()">Reset</button>
+      <button class="primary" onclick="window.print()">Print / PDF</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab active" data-panel="headline">Headline</button>
+    <button class="tab" data-panel="assumptions">Assumptions</button>
+    <button class="tab" data-panel="breakdown">Cost breakdown</button>
+    <button class="tab" data-panel="case">The case</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ HEADLINE ============ -->
+<section class="panel active" id="headline">
+  <div class="container">
+    <div class="overline">The headline</div>
+    <h2>Year 1 cost vs ICB funding</h2>
+    <p class="lede">How much it costs to run the service in year one, what the MOU commissions, and the gap. Use the toggle to switch the headline between the two views, or scroll down to see them side by side.</p>
+
+    <div class="toggle-wrap">
+      <button class="toggle-btn" data-view="mou">What the MOU commissions</button>
+      <button class="toggle-btn active" data-view="actual">What it actually costs</button>
+    </div>
+
+    <div class="headline-grid">
+      <div class="stat-card">
+        <div class="label" id="kpi-cost-label">True year 1 cost</div>
+        <div class="value" id="kpi-cost">£0</div>
+        <div class="sub" id="kpi-cost-sub">8 clinics + 8 MDTs + setup</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">ICB funding (capped)</div>
+        <div class="value" id="kpi-funding">£8,500</div>
+        <div class="sub">Per MOU section 8.1.3</div>
+      </div>
+      <div class="stat-card gap">
+        <div class="label">Year 1 ask</div>
+        <div class="value" id="kpi-gap">£0</div>
+        <div class="sub" id="kpi-gap-pct">0% of true cost</div>
+      </div>
+      <div class="stat-card gap">
+        <div class="label">Total ask over MOU</div>
+        <div class="value" id="kpi-total-ask">£0</div>
+        <div class="sub">Year 1 + 1.5 yrs recurring</div>
+      </div>
+    </div>
+
+    <div class="overline">Side-by-side comparison</div>
+    <h3>The two views together</h3>
+
+    <div class="compare-grid">
+      <div class="compare-card mou">
+        <h4>What the MOU commissions</h4>
+        <div class="desc">MOU rates × MOU activity to the £8,500 cap. This is the contractual funding the ICB has allocated to the PCN.</div>
+        <div class="row"><span>Per clinic (MOU rate)</span><span class="v" id="mou-clinic">£0</span></div>
+        <div class="row"><span>Per MDT (MOU rate)</span><span class="v" id="mou-mdt">£0</span></div>
+        <div class="total"><span>Commissioned cap</span><span id="mou-annual">£0</span></div>
+        <div style="margin-top: 8px; font-size: 12px; color: #777;" id="mou-payout-note"></div>
+      </div>
+
+      <div class="compare-card actual">
+        <h4>What it actually costs</h4>
+        <div class="desc">Same activity, but with NI, pension, holiday cover, premises, overheads and year 1 setup applied per the ICB&apos;s own CVD LIS template.</div>
+        <div class="row"><span>Per clinic</span><span class="v" id="real-clinic">£0</span></div>
+        <div class="row"><span>Per MDT</span><span class="v" id="real-mdt">£0</span></div>
+        <div class="total"><span>Year 1 total</span><span id="real-annual">£0</span></div>
+      </div>
+    </div>
+
+    <div class="gap-callout">
+      <div class="label">Year 1 ask (PCN absorbing setup)</div>
+      <div class="v" id="callout-gap">£0</div>
+    </div>
+
+    <p style="font-size: 13px; color: #555; max-width: 720px;">
+      Recurring shortfall in years 2 &amp; 3 (no setup): <strong id="callout-recurring">£0</strong>. Total over the 2.5-year MOU period: <strong id="callout-total">£0</strong>.
+    </p>
+
+  </div>
+</section>
+
+<!-- ============ ASSUMPTIONS ============ -->
+<section class="panel" id="assumptions">
+  <div class="container">
+    <div class="overline">Assumptions</div>
+    <h2>Set your scenario</h2>
+    <p class="lede">All blue numbers are editable. Change anything and the headline, breakdown and case update live. Use the two presets to switch between &ldquo;what the MOU pays&rdquo; and &ldquo;what it actually costs&rdquo;.</p>
+
+    <div class="preset-row">
+      <button class="preset active" data-preset="actual">Actual rate + on-costs</button>
+      <button class="preset" data-preset="mou">MOU rates only</button>
+    </div>
+
+    <div class="inputs-grid">
+
+      <div class="input-card">
+        <h3>Hourly rates</h3>
+        <div class="input-help">From Pete Rudd&apos;s IoW Federation salary comparison sheet and HIOW MOU section 8.1.2.</div>
+        <div class="input-row">
+          <label>GP rate
+            <span class="hint">MOU funded rate is £101.93. £120 reflects partner GP cost including Michelle&apos;s clinical lead premium.</span>
+          </label>
+          <input type="number" step="0.01" id="gpRate" value="120.00">
+          <span class="unit">£/hr</span>
+        </div>
+        <div class="input-row">
+          <label>Service admin rate
+            <span class="hint">Booking patients, scheduling, WNB follow-up. MOU funds £18.14/hr.</span>
+          </label>
+          <input type="number" step="0.01" id="adminRate" value="18.00">
+          <span class="unit">£/hr</span>
+        </div>
+        <div class="input-row">
+          <label>Service manager rate
+            <span class="hint">Annual co-ordination, governance, oversight. PCN business manager-level role.</span>
+          </label>
+          <input type="number" step="0.01" id="managerRate" value="25.00">
+          <span class="unit">£/hr</span>
+        </div>
+      </div>
+
+      <div class="input-card">
+        <h3>On-costs (% of base staff cost)</h3>
+        <div class="input-help">From the ICB/LMC CVD LIS costing template — the template the ICB uses to cost services for GP practices.</div>
+        <div class="input-row">
+          <label>National Insurance</label>
+          <input type="number" step="0.1" id="niPct" value="15">
+          <span class="unit">%</span>
+        </div>
+        <div class="input-row">
+          <label>NHS Pension (employer)</label>
+          <input type="number" step="0.01" id="pensionPct" value="14.38">
+          <span class="unit">%</span>
+        </div>
+        <div class="input-row">
+          <label>Holiday / training / cover</label>
+          <input type="number" step="0.1" id="coverPct" value="15">
+          <span class="unit">%</span>
+        </div>
+      </div>
+
+      <div class="input-card">
+        <h3>Overheads</h3>
+        <div class="input-help">Premises, IT, postage and depreciation — per the CVD LIS template.</div>
+        <div class="input-row">
+          <label>Service charge (face-to-face clinic only)
+            <span class="hint">Premises, utilities, cleaning. Applies to clinics; MDTs are virtual.</span>
+          </label>
+          <input type="number" step="0.1" id="premisesRate" value="2.00">
+          <span class="unit">£/hr</span>
+        </div>
+        <div class="input-row">
+          <label>Workforce overhead uplift</label>
+          <input type="number" step="0.1" id="overheadPct" value="10">
+          <span class="unit">%</span>
+        </div>
+        <div class="input-row">
+          <label>Materials per clinic
+            <span class="hint">Leaflets, forms, referral templates.</span>
+          </label>
+          <input type="number" step="0.5" id="materialsPerClinic" value="5.00">
+          <span class="unit">£</span>
+        </div>
+      </div>
+
+      <div class="input-card">
+        <h3>Activity (per MOU)</h3>
+        <div class="input-help">Year 1 plan: 8 clinics + 8 MDTs. Adjust if delivery changes.</div>
+        <div class="input-row">
+          <label>Clinics per year</label>
+          <input type="number" id="numClinics" value="8">
+          <span class="unit"></span>
+        </div>
+        <div class="input-row">
+          <label>Clinic length (direct delivery)</label>
+          <input type="number" step="0.5" id="clinicHrs" value="3">
+          <span class="unit">hrs</span>
+        </div>
+        <div class="input-row">
+          <label>GP prep per clinic</label>
+          <input type="number" step="0.25" id="clinicPrep" value="1">
+          <span class="unit">hrs</span>
+        </div>
+        <div class="input-row">
+          <label>Admin per clinic</label>
+          <input type="number" step="0.25" id="clinicAdmin" value="3">
+          <span class="unit">hrs</span>
+        </div>
+        <div class="input-row">
+          <label>MDTs per year</label>
+          <input type="number" id="numMDTs" value="8">
+          <span class="unit"></span>
+        </div>
+        <div class="input-row">
+          <label>MDT length</label>
+          <input type="number" step="0.25" id="mdtHrs" value="1">
+          <span class="unit">hrs</span>
+        </div>
+        <div class="input-row">
+          <label>GP prep per MDT</label>
+          <input type="number" step="0.25" id="mdtPrep" value="1">
+          <span class="unit">hrs</span>
+        </div>
+        <div class="input-row">
+          <label>Admin per MDT</label>
+          <input type="number" step="0.25" id="mdtAdmin" value="2">
+          <span class="unit">hrs</span>
+        </div>
+        <div class="input-row">
+          <label>Annual co-ord (service manager)</label>
+          <input type="number" step="0.5" id="annualCoord" value="4">
+          <span class="unit">hrs</span>
+        </div>
+      </div>
+
+      <div class="input-card">
+        <h3>Year 1 setup (one-off)</h3>
+        <div class="input-help">Mobilisation costs incurred only in year 1. On-costs and overheads are applied to staff time below.</div>
+        <div class="input-row">
+          <label>Service manager setup time
+            <span class="hint">Setting up admin processes, distribution lists, MOU sign-off, ICB liaison.</span>
+          </label>
+          <input type="number" step="0.5" id="setupManagerHrs" value="7.5">
+          <span class="unit">hrs</span>
+        </div>
+        <div class="input-row">
+          <label>Clinical lead setup time (Michelle)
+            <span class="hint">Agreeing clinical pathways, exclusion criteria, referral processes.</span>
+          </label>
+          <input type="number" step="0.5" id="setupClinHrs" value="7.5">
+          <span class="unit">hrs</span>
+        </div>
+      </div>
+
+      <div class="input-card">
+        <h3>Service development / innovation</h3>
+        <div class="input-help">Recurring or one-off costs the MOU does not fund. Use the button to auto-set this to whatever closes the gap to zero.</div>
+        <div class="input-row">
+          <label>Innovation / development budget
+            <span class="hint">Governance, QI, HIOW networking meetings, anything else not covered above.</span>
+          </label>
+          <input type="number" step="50" id="innovationBudget" value="0">
+          <span class="unit">£</span>
+        </div>
+        <div style="margin-top: 12px;">
+          <button class="preset" onclick="closeTheGap()" style="width: 100%;">Set innovation budget to close the gap</button>
+        </div>
+      </div>
+
+      <div class="input-card">
+        <h3>ICB funding</h3>
+        <div class="input-help">The MOU cap. Don&apos;t change this without good reason — it&apos;s fixed in the contract.</div>
+        <div class="input-row">
+          <label>ICB cap per PCN per year</label>
+          <input type="number" step="100" id="fundingCap" value="8500">
+          <span class="unit">£</span>
+        </div>
+        <div class="input-row">
+          <label>MOU GP rate</label>
+          <input type="number" step="0.01" id="mouGpRate" value="101.93">
+          <span class="unit">£/hr</span>
+        </div>
+        <div class="input-row">
+          <label>MOU admin rate</label>
+          <input type="number" step="0.01" id="mouAdminRate" value="18.14">
+          <span class="unit">£/hr</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ BREAKDOWN ============ -->
+<section class="panel" id="breakdown">
+  <div class="container">
+    <div class="overline">Detailed breakdown</div>
+    <h2>Where the money goes</h2>
+    <p class="lede">Full per-clinic and per-MDT breakdown using the ICB/LMC CVD LIS template structure. This is the format Pete&apos;s costings group recognises.</p>
+
+    <div class="cost-table">
+      <div class="head">Per clinic (3-hour, joint GP + consultant)</div>
+      <table>
+        <thead><tr><th>Component</th><th class="num">Hours</th><th class="num">Rate (£)</th><th class="num">Cost (£)</th></tr></thead>
+        <tbody id="clinic-rows"></tbody>
+      </table>
+    </div>
+
+    <div class="cost-table">
+      <div class="head">Per MDT (1-hour virtual)</div>
+      <table>
+        <thead><tr><th>Component</th><th class="num">Hours</th><th class="num">Rate (£)</th><th class="num">Cost (£)</th></tr></thead>
+        <tbody id="mdt-rows"></tbody>
+      </table>
+    </div>
+
+    <div class="cost-table">
+      <div class="head">Annual reconciliation</div>
+      <table>
+        <thead><tr><th>Component</th><th class="num">Annual (£)</th></tr></thead>
+        <tbody id="annual-rows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE ============ -->
+<section class="panel" id="case">
+  <div class="container">
+    <div class="overline">The case</div>
+    <h2>The case for additional funding</h2>
+
+    <div class="case-statement">
+      <h3 id="case-headline">North &amp; East IoW PCN is committed to delivering the Paediatric Hub.</h3>
+      <p id="case-summary">Loading...</p>
+    </div>
+
+    <div class="summary-section">
+      <h3>Our position</h3>
+      <p style="font-size: 14px; line-height: 1.6; margin-bottom: 12px;">
+        We understand the financial pressures the ICB is operating under, and we are committed to making the Paediatric Hub work for the children and families of North &amp; East Isle of Wight. The model in this tool sets out, transparently, what it costs to deliver the service to the standard the MOU describes — using the ICB&apos;s own service costing template (the CVD LIS template) as our reference point.
+      </p>
+      <p style="font-size: 14px; line-height: 1.6; margin-bottom: 12px;">
+        <strong>The PCN will absorb the year 1 setup costs at our own cost</strong> — service manager and clinical lead time to mobilise the service, agree pathways with the paediatrician, and set up the admin processes. We are not asking the ICB to fund this. The ask in this document is for the ongoing delivery cost only.
+      </p>
+      <p style="font-size: 14px; line-height: 1.6;">
+        We are also not asking the ICB to absorb wider cost pressures. <strong id="inflation-note">If we factored in a 3% cost-of-living uplift across years 2 and 3, the total cost over the MOU period would rise by an estimated £0.</strong> We are choosing not to factor that in for the purposes of this conversation. The figures below cover delivery cost only, at today&apos;s rates.
+      </p>
+    </div>
+
+    <div class="summary-section">
+      <h3>Why the gap exists</h3>
+      <ul class="bullet-list">
+        <li>The MOU pays a flat hourly rate × hours delivered. It does not include staff on-costs (NI, NHS pension, cover for holidays and training) or any practice overhead.</li>
+        <li>The ICB&apos;s own service costing template — the CVD LIS template — adds <strong>44.38% on-costs</strong> on staff time and a <strong>10% overhead</strong> on workforce costs as standard.</li>
+        <li>Face-to-face clinics also need a <strong>£2/hr premises charge</strong> per the same template.</li>
+        <li>The MOU assumes a single admin rate (£18.14/hr), but running the service end-to-end needs both service admin (booking, scheduling) and service manager time (oversight, governance, ICB liaison) at a higher rate.</li>
+        <li>Year 1 carries one-off setup costs — agreeing pathways, IT access, room booking — that do not recur.</li>
+      </ul>
+    </div>
+
+    <div class="summary-section">
+      <h3>What the ask is made up of</h3>
+      <table id="gap-breakdown">
+        <thead><tr><th>Item</th><th class="num">Annual value (£)</th></tr></thead>
+        <tbody id="gap-rows"></tbody>
+      </table>
+    </div>
+
+    <div class="summary-section">
+      <h3>What we&apos;re asking for</h3>
+      <ul class="bullet-list">
+        <li>Recognition of the gap between the £8,500 MOU cap and the true cost of delivering the service.</li>
+        <li>One-off year 1 mobilisation funding for setup, data sharing agreements, and system access.</li>
+        <li>Top-up funding for service manager time (currently outside the MOU&apos;s admin rate).</li>
+        <li>Confirmation of the planned uplift mechanism (MOU section 8.1.4) and indicative uplift values for 2026/27 and 2027/28.</li>
+      </ul>
+      <div class="notes-box">
+        <strong>Source:</strong> Costings derived using the ICB/LMC CVD LIS service costing template (shared by Peter Rudd, IoW Federation) and HIOW Paediatric Hub MOU 2025–28 (sections 8.1.2 and 8.1.3). Hourly rate benchmarks from Pete Rudd&apos;s IoW Federation staff salary comparison sheet.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<script>
+const fmt = (v) => {
+  if (v === undefined || v === null || isNaN(v)) return '£0';
+  const sign = v < 0 ? '-' : '';
+  const abs = Math.abs(v);
+  return sign + '£' + abs.toLocaleString('en-GB', {maximumFractionDigits: 0});
+};
+const fmt2 = (v) => {
+  if (v === undefined || v === null || isNaN(v)) return '£0.00';
+  const sign = v < 0 ? '-' : '';
+  const abs = Math.abs(v);
+  return sign + '£' + abs.toLocaleString('en-GB', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+};
+
+const DEFAULTS = {
+  actual: {
+    gpRate: 120, adminRate: 18.00, managerRate: 25.00,
+    niPct: 15, pensionPct: 14.38, coverPct: 15,
+    premisesRate: 2.00, overheadPct: 10, materialsPerClinic: 5,
+    numClinics: 8, clinicHrs: 3, clinicPrep: 1, clinicAdmin: 3,
+    numMDTs: 8, mdtHrs: 1, mdtPrep: 1, mdtAdmin: 2, annualCoord: 4,
+    setupManagerHrs: 7.5, setupClinHrs: 7.5, innovationBudget: 0,
+    fundingCap: 8500, mouGpRate: 101.93, mouAdminRate: 18.14
+  },
+  mou: {
+    gpRate: 101.93, adminRate: 18.14, managerRate: 18.14,
+    niPct: 0, pensionPct: 0, coverPct: 0,
+    premisesRate: 0, overheadPct: 0, materialsPerClinic: 0,
+    numClinics: 8, clinicHrs: 3, clinicPrep: 1, clinicAdmin: 3,
+    numMDTs: 8, mdtHrs: 1, mdtPrep: 1, mdtAdmin: 2, annualCoord: 4,
+    setupManagerHrs: 0, setupClinHrs: 0, innovationBudget: 0,
+    fundingCap: 8500, mouGpRate: 101.93, mouAdminRate: 18.14
+  }
+};
+
+const FIELD_IDS = Object.keys(DEFAULTS.actual);
+let headlineView = 'actual'; // toggle state on Headline tab
+
+function getInputs() {
+  const o = {};
+  FIELD_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    o[id] = parseFloat(el.value) || 0;
+  });
+  return o;
+}
+
+function applyPreset(name) {
+  const p = DEFAULTS[name];
+  Object.entries(p).forEach(([k, v]) => {
+    const el = document.getElementById(k);
+    if (el) el.value = v;
+  });
+  document.querySelectorAll('.preset[data-preset]').forEach(b => b.classList.toggle('active', b.dataset.preset === name));
+  recalc();
+}
+
+function resetAll() {
+  applyPreset('actual');
+}
+
+function closeTheGap() {
+  document.getElementById('innovationBudget').value = 0;
+  const i = getInputs();
+  const actual = calcScenario(i, false);
+  const realFunding = i.fundingCap;
+  const gap = actual.annualTotal - realFunding;
+  const rounded = Math.ceil(Math.max(0, gap) / 50) * 50;
+  document.getElementById('innovationBudget').value = rounded;
+  recalc();
+}
+
+// === CORE COSTING ENGINE ===
+function calcScenario(i, useMouRates) {
+  const gpRate = useMouRates ? i.mouGpRate : i.gpRate;
+  const adminRate = useMouRates ? i.mouAdminRate : i.adminRate;
+  const managerRate = useMouRates ? i.mouAdminRate : i.managerRate;
+  const oncostMult = useMouRates ? 0 : (i.niPct + i.pensionPct + i.coverPct) / 100;
+  const overheadMult = useMouRates ? 0 : i.overheadPct / 100;
+  const premises = useMouRates ? 0 : i.premisesRate;
+  const materials = useMouRates ? 0 : i.materialsPerClinic;
+
+  // Per clinic
+  const clinicGpHrs = i.clinicHrs + i.clinicPrep;
+  const clinicGpCost = clinicGpHrs * gpRate;
+  const clinicAdminCost = i.clinicAdmin * adminRate;
+  const clinicSubtotal = clinicGpCost + clinicAdminCost;
+  const clinicOncosts = clinicSubtotal * oncostMult;
+  const clinicWorkforce = clinicSubtotal + clinicOncosts;
+  const clinicPremises = premises * i.clinicHrs;
+  const clinicOverhead = clinicWorkforce * overheadMult;
+  const clinicTotal = clinicWorkforce + materials + clinicPremises + clinicOverhead;
+
+  // Per MDT
+  const mdtGpHrs = i.mdtHrs + i.mdtPrep;
+  const mdtGpCost = mdtGpHrs * gpRate;
+  const mdtAdminCost = i.mdtAdmin * adminRate;
+  const mdtSubtotal = mdtGpCost + mdtAdminCost;
+  const mdtOncosts = mdtSubtotal * oncostMult;
+  const mdtWorkforce = mdtSubtotal + mdtOncosts;
+  const mdtOverhead = mdtWorkforce * overheadMult;
+  const mdtTotal = mdtWorkforce + mdtOverhead;
+
+  // Annual co-ord (service manager rate)
+  const coordBase = i.annualCoord * managerRate;
+  const coordOncosts = coordBase * oncostMult;
+  const coordOverhead = (coordBase + coordOncosts) * overheadMult;
+  const coordTotal = coordBase + coordOncosts + coordOverhead;
+
+  // Setup costs (one-off, year 1 only, only in actual scenario)
+  const setupManagerBase = useMouRates ? 0 : i.setupManagerHrs * managerRate;
+  const setupClinBase = useMouRates ? 0 : i.setupClinHrs * gpRate;
+  const setupSubtotal = setupManagerBase + setupClinBase;
+  const setupOncosts = setupSubtotal * oncostMult;
+  const setupOverhead = (setupSubtotal + setupOncosts) * overheadMult;
+  const setupTotal = setupSubtotal + setupOncosts + setupOverhead;
+
+  const innovation = useMouRates ? 0 : i.innovationBudget;
+
+  const annualClinics = clinicTotal * i.numClinics;
+  const annualMDTs = mdtTotal * i.numMDTs;
+  const annualTotal = annualClinics + annualMDTs + coordTotal + setupTotal + innovation;
+
+  return {
+    clinic: {
+      gpHrs: clinicGpHrs, gpCost: clinicGpCost,
+      adminHrs: i.clinicAdmin, adminCost: clinicAdminCost,
+      subtotal: clinicSubtotal, oncosts: clinicOncosts,
+      workforce: clinicWorkforce,
+      materials, premises: clinicPremises, overhead: clinicOverhead,
+      total: clinicTotal
+    },
+    mdt: {
+      gpHrs: mdtGpHrs, gpCost: mdtGpCost,
+      adminHrs: i.mdtAdmin, adminCost: mdtAdminCost,
+      subtotal: mdtSubtotal, oncosts: mdtOncosts,
+      workforce: mdtWorkforce,
+      overhead: mdtOverhead, total: mdtTotal
+    },
+    coord: { base: coordBase, oncosts: coordOncosts, overhead: coordOverhead, total: coordTotal },
+    setup: {
+      managerBase: setupManagerBase, clinBase: setupClinBase,
+      oncosts: setupOncosts, overhead: setupOverhead, total: setupTotal
+    },
+    innovation,
+    annualClinics, annualMDTs,
+    annualTotal,
+    gpRate, adminRate, managerRate
+  };
+}
+
+function recalc() {
+  const i = getInputs();
+  const actual = calcScenario(i, false);
+  const mou = calcScenario(i, true);
+  // Headline funding = the commissioned £8,500 cap (what Phil has allocated)
+  const realFunding = i.fundingCap;
+  // Actual payout under reduced delivery — kept for the footnote
+  const actualPayout = Math.min(i.fundingCap, mou.annualTotal);
+  const gap = actual.annualTotal - realFunding; // includes setup
+  const gapPct = actual.annualTotal > 0 ? (gap / actual.annualTotal * 100) : 0;
+  const recurringGap = (actual.annualTotal - actual.setup.total) - realFunding;
+  const totalMouShortfall = gap + recurringGap * 1.5; // full gap including setup
+
+  // PCN-absorbed: setup costs are absorbed by the PCN, not in the ask
+  const pcnAbsorbed = actual.setup.total;
+  const year1Ask = gap - pcnAbsorbed; // year 1 ask = year 1 gap minus what PCN absorbs
+  const totalAsk = year1Ask + recurringGap * 1.5; // total ask over MOU = year 1 ask + recurring
+
+  // === HEADLINE KPIs (driven by toggle) ===
+  if (headlineView === 'actual') {
+    document.getElementById('kpi-cost-label').textContent = 'True year 1 cost';
+    document.getElementById('kpi-cost').textContent = fmt(actual.annualTotal);
+    document.getElementById('kpi-cost-sub').textContent = `${i.numClinics} clinics + ${i.numMDTs} MDTs${actual.setup.total > 0 ? ' + setup' : ''}`;
+  } else {
+    document.getElementById('kpi-cost-label').textContent = 'What the MOU commissions';
+    document.getElementById('kpi-cost').textContent = fmt(realFunding);
+    document.getElementById('kpi-cost-sub').textContent = `Commissioned cap, MOU section 8.1.3`;
+  }
+  document.getElementById('kpi-funding').textContent = fmt(realFunding);
+  document.getElementById('kpi-gap').textContent = fmt(year1Ask);
+  document.getElementById('kpi-gap-pct').textContent = pcnAbsorbed > 0 ? `PCN absorbing ${fmt(pcnAbsorbed)} setup` : `${gapPct.toFixed(1)}% of true cost`;
+  document.getElementById('kpi-total-ask').textContent = fmt(totalAsk);
+
+  // === Side-by-side ===
+  document.getElementById('mou-clinic').textContent = fmt(mou.clinic.total);
+  document.getElementById('mou-mdt').textContent = fmt(mou.mdt.total);
+  document.getElementById('mou-annual').textContent = fmt(realFunding);
+  // Footnote acknowledging the activity-based payout under reduced delivery
+  if (actualPayout < realFunding) {
+    document.getElementById('mou-payout-note').innerHTML = `Note: under ${i.numClinics} clinics + ${i.numMDTs} MDTs delivery, the activity-based payout would be <strong>${fmt(actualPayout)}</strong>. The ask in this model is anchored to the commissioned cap.`;
+  } else {
+    document.getElementById('mou-payout-note').textContent = '';
+  }
+
+  document.getElementById('real-clinic').textContent = fmt(actual.clinic.total);
+  document.getElementById('real-mdt').textContent = fmt(actual.mdt.total);
+  document.getElementById('real-annual').textContent = fmt(actual.annualTotal);
+
+  document.getElementById('callout-gap').textContent = fmt(year1Ask);
+  document.getElementById('callout-recurring').textContent = fmt(recurringGap);
+  document.getElementById('callout-total').textContent = fmt(totalAsk);
+
+  // === Breakdown tables ===
+  renderClinicTable(actual.clinic, i);
+  renderMDTTable(actual.mdt, i);
+  renderAnnualTable(actual, i, realFunding, gap, recurringGap, pcnAbsorbed, year1Ask, totalAsk);
+
+  // === The case ===
+  renderCase(actual, mou, realFunding, year1Ask, gapPct, recurringGap, totalAsk, pcnAbsorbed, i);
+}
+
+function row(label, hrs, rate, cost, opts) {
+  opts = opts || {};
+  const cls = opts.cls ? `class="${opts.cls}"` : '';
+  return `<tr ${cls}>
+    <td>${label}</td>
+    <td class="num">${hrs !== null && hrs !== undefined ? hrs : ''}</td>
+    <td class="num">${rate !== null && rate !== undefined ? fmt2(rate) : ''}</td>
+    <td class="num">${fmt2(cost)}</td>
+  </tr>`;
+}
+
+function renderClinicTable(c, i) {
+  const oncostPct = (i.niPct + i.pensionPct + i.coverPct).toFixed(2);
+  const html = [
+    row(`GP — direct delivery + prep`, c.gpHrs, i.gpRate, c.gpCost),
+    row(`Service admin`, c.adminHrs, i.adminRate, c.adminCost),
+    row(`<strong>Sub-total (base staff cost)</strong>`, '', '', c.subtotal, {cls: 'subtotal'}),
+    row(`On-costs (${oncostPct}%)`, '', '', c.oncosts),
+    row(`Materials / patient information`, '', '', c.materials),
+    row(`Premises (£${i.premisesRate.toFixed(2)}/hr × ${i.clinicHrs}hr)`, '', '', c.premises),
+    row(`Overhead uplift (${i.overheadPct}%)`, '', '', c.overhead),
+    row(`<strong>Total cost per clinic</strong>`, '', '', c.total, {cls: 'total'})
+  ].join('');
+  document.getElementById('clinic-rows').innerHTML = html;
+}
+
+function renderMDTTable(m, i) {
+  const oncostPct = (i.niPct + i.pensionPct + i.coverPct).toFixed(2);
+  const html = [
+    row(`GP — direct + prep`, m.gpHrs, i.gpRate, m.gpCost),
+    row(`Service admin`, m.adminHrs, i.adminRate, m.adminCost),
+    row(`<strong>Sub-total</strong>`, '', '', m.subtotal, {cls: 'subtotal'}),
+    row(`On-costs (${oncostPct}%)`, '', '', m.oncosts),
+    row(`Overhead uplift (${i.overheadPct}%)`, '', '', m.overhead),
+    row(`<strong>Total cost per MDT</strong>`, '', '', m.total, {cls: 'total'})
+  ].join('');
+  document.getElementById('mdt-rows').innerHTML = html;
+}
+
+function renderAnnualTable(r, i, funding, gap, recurringGap, pcnAbsorbed, year1Ask, totalAsk) {
+  const tbody = document.getElementById('annual-rows');
+  const rows = [];
+  rows.push(`<tr><td>Clinics (${i.numClinics} × ${fmt2(r.clinic.total)})</td><td class="num">${fmt2(r.annualClinics)}</td></tr>`);
+  rows.push(`<tr><td>MDTs (${i.numMDTs} × ${fmt2(r.mdt.total)})</td><td class="num">${fmt2(r.annualMDTs)}</td></tr>`);
+  rows.push(`<tr><td>Annual co-ordination — service manager (${i.annualCoord} hrs × £${i.managerRate}/hr, fully loaded)</td><td class="num">${fmt2(r.coord.total)}</td></tr>`);
+  if (r.setup.total > 0) rows.push(`<tr><td><em>Year 1 setup — service manager (${i.setupManagerHrs} hrs) + clinical lead (${i.setupClinHrs} hrs), fully loaded</em> <span style="color: var(--teal); font-weight: 600;">(PCN absorbing — not in ask)</span></td><td class="num">${fmt2(r.setup.total)}</td></tr>`);
+  if (r.innovation > 0) rows.push(`<tr><td>Service development / innovation budget</td><td class="num">${fmt2(r.innovation)}</td></tr>`);
+  rows.push(`<tr class="subtotal"><td><strong>True year 1 cost</strong></td><td class="num"><strong>${fmt2(r.annualTotal)}</strong></td></tr>`);
+  rows.push(`<tr><td>Less: ICB funding (capped at £${i.fundingCap.toLocaleString('en-GB')})</td><td class="num">(${fmt2(funding)})</td></tr>`);
+  if (pcnAbsorbed > 0) rows.push(`<tr><td>Less: PCN absorbing year 1 setup costs</td><td class="num">(${fmt2(pcnAbsorbed)})</td></tr>`);
+  rows.push(`<tr class="total"><td><strong>Year 1 ask</strong></td><td class="num"><strong>${fmt2(year1Ask)}</strong></td></tr>`);
+  if (r.setup.total > 0) {
+    rows.push(`<tr><td>Recurring shortfall (years 2 &amp; 3, no setup)</td><td class="num">${fmt2(recurringGap)}</td></tr>`);
+  }
+  rows.push(`<tr class="total"><td><strong>Total ask over MOU (2.5 yrs)</strong></td><td class="num"><strong>${fmt2(totalAsk)}</strong></td></tr>`);
+  tbody.innerHTML = rows.join('');
+}
+
+function renderCase(r, mou, funding, year1Ask, gapPct, recurringGap, totalAsk, pcnAbsorbed, i) {
+  // Keep the headline as a positive commitment, not a complaint
+  document.getElementById('case-headline').textContent =
+    `North & East IoW PCN is committed to delivering the Paediatric Hub.`;
+
+  const absorbedNote = pcnAbsorbed > 0 ? ` The PCN is absorbing the year 1 setup costs of <strong>${fmt(pcnAbsorbed)}</strong> (service manager and clinical lead time to mobilise the service) at our own cost.` : '';
+  const summary = `Delivering ${i.numClinics} clinics and ${i.numMDTs} MDTs in year 1 costs <strong>${fmt(r.annualTotal)}</strong> when staff on-costs and overheads are applied at the rates the ICB itself uses (the CVD LIS costing template). The MOU pays <strong>${fmt(funding)}</strong>.${absorbedNote} The year 1 ask is <strong>${fmt(year1Ask)}</strong>, with a recurring ask in years 2 and 3 of <strong>${fmt(recurringGap)}</strong>. <strong>Total additional funding requested over the 2.5-year MOU period: ${fmt(totalAsk)}.</strong>`;
+  document.getElementById('case-summary').innerHTML = summary;
+
+  // Inflation note: cost of running with 3% pa uplift on years 2-3 vs without
+  const recurringCost = r.annualTotal - r.setup.total;
+  const costNoUplift = r.annualTotal + (recurringCost * 1.5);
+  const y2Cost = recurringCost * 1.03;
+  const y3Cost = recurringCost * 1.03 * 1.03;
+  const costWithUplift = r.annualTotal + y2Cost + (y3Cost * 0.5);
+  const upliftDiff = costWithUplift - costNoUplift;
+  const inflationNote = `If we factored in a 3% cost-of-living uplift across years 2 and 3, the total cost over the MOU period would rise by an estimated ${fmt(upliftDiff)}.`;
+  document.getElementById('inflation-note').textContent = inflationNote;
+
+  // Gap breakdown — exclude setup from on-cost / overhead totals to avoid double-counting (setup is shown as PCN absorbed)
+  const oncostsTotal = (r.clinic.oncosts * i.numClinics) + (r.mdt.oncosts * i.numMDTs) + r.coord.oncosts;
+  const premisesTotal = r.clinic.premises * i.numClinics;
+  const overheadTotal = (r.clinic.overhead * i.numClinics) + (r.mdt.overhead * i.numMDTs) + r.coord.overhead;
+  const materialsTotal = r.clinic.materials * i.numClinics;
+  const managerHrsUsed = i.annualCoord; // setup hours absorbed, so only count annual co-ord
+  const managerUplift = Math.max(0, (i.managerRate - i.mouAdminRate) * managerHrsUsed);
+  const setupBaseTotal = r.setup.managerBase + r.setup.clinBase;
+  const setupClinShare = setupBaseTotal > 0 ? (r.setup.clinBase / setupBaseTotal) * (r.setup.oncosts + r.setup.overhead) : 0;
+  const setupMgrShare = setupBaseTotal > 0 ? (r.setup.managerBase / setupBaseTotal) * (r.setup.oncosts + r.setup.overhead) : 0;
+  const setupClinTotal = r.setup.clinBase + setupClinShare;
+  const setupMgrTotal = r.setup.managerBase + setupMgrShare;
+  const gpRateGap = Math.max(0, (i.gpRate - i.mouGpRate) * ((i.clinicHrs + i.clinicPrep) * i.numClinics + (i.mdtHrs + i.mdtPrep) * i.numMDTs));
+
+  // Items in the ask
+  const askItems = [
+    ['Staff on-costs (NI + NHS pension + cover)', oncostsTotal, false],
+    ['Premises charge (face-to-face clinic)', premisesTotal, false],
+    ['Workforce overhead uplift', overheadTotal, false],
+    ['Materials / patient information', materialsTotal, false],
+    ['Service manager rate uplift (£25 vs MOU £18.14)', managerUplift, false],
+    ['GP rate gap (true cost vs MOU rate)', gpRateGap, false],
+    ['Service development / innovation', r.innovation, false]
+  ].filter(([,v]) => v > 0.01);
+
+  // Items absorbed by the PCN (shown for transparency)
+  const absorbedItems = [
+    ['Year 1 setup — clinical lead time (one-off)', setupClinTotal, true],
+    ['Year 1 setup — service manager time (one-off)', setupMgrTotal, true]
+  ].filter(([,v]) => v > 0.01);
+
+  const askTotal = askItems.reduce((s, [,v]) => s + v, 0);
+  const absorbedTotal = absorbedItems.reduce((s, [,v]) => s + v, 0);
+
+  const tbody = document.getElementById('gap-rows');
+  let html = askItems.map(([label, v]) =>
+    `<tr><td>${label}</td><td class="num">${fmt2(v)}</td></tr>`
+  ).join('');
+  html += `<tr class="subtotal"><td><strong>Sub-total — what we are asking for (year 1)</strong></td><td class="num"><strong>${fmt2(askTotal)}</strong></td></tr>`;
+  if (absorbedItems.length > 0) {
+    html += absorbedItems.map(([label, v]) =>
+      `<tr style="opacity: 0.7;"><td><em>${label}</em> <span style="color: var(--teal); font-weight: 600;">(PCN absorbing — not in ask)</span></td><td class="num">${fmt2(v)}</td></tr>`
+    ).join('');
+    html += `<tr class="subtotal"><td><strong>Sub-total — PCN absorbing (year 1 only)</strong></td><td class="num"><strong>${fmt2(absorbedTotal)}</strong></td></tr>`;
+  }
+  tbody.innerHTML = html;
+}
+
+// === EVENT WIRING ===
+document.querySelectorAll('input').forEach(el => el.addEventListener('input', recalc));
+document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(btn.dataset.panel).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}));
+document.querySelectorAll('.preset[data-preset]').forEach(btn => btn.addEventListener('click', () => applyPreset(btn.dataset.preset)));
+document.querySelectorAll('.toggle-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  headlineView = btn.dataset.view;
+  recalc();
+}));
+
+recalc();
+</script>
+</body>
+</html>
